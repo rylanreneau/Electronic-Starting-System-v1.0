@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Electronic Starting System</title>
+        <link rel="icon" type="image/x-icon" href="dudeperson.png">
+        <style>
+            body {
+                margin: 0px;
+                padding: 0px;
+            }
+            h1 {
+                text-align: center;
+                font-family: 'Courier New', Courier, monospace;
+                font-size: 300%;
+                font-weight: bold;
+                margin-top: 40px;
+            }
+            p {
+                text-align: center;
+                font-family: 'Courier New', Courier, monospace;
+            }
+            label {
+                font-family: 'Courier New', Courier, monospace;
+            }
+            .warning {
+                font-style: italic;
+            }            
+            button {
+                font-family: 'Courier New', Courier, monospace;
+                font-size: 150%;
+                padding: 80px 130px;
+                cursor: pointer;
+                margin: 20px 20px;
+                transition-duration: 0.3s;
+                border-radius: 5%;
+            }
+            .top {
+                background-color: lightslategray;
+                padding: 3px 0px;
+                width: 100vw;
+            }
+            .buttonarea {
+                background-color: lightslategray;
+                margin: 0px 150px;
+                margin-top: 40px;
+            }
+
+
+            .mark {
+                background-color: lightgray;
+                border: 3px solid rgb(200,0,0);
+            }
+            .mark:hover {
+                background-color: rgb(200,0,0);
+            }
+            .set {
+                background-color: lightgray;
+                border: 3px solid rgb(230,200,0);
+            }
+            .set:hover {
+                background-color: rgb(230,200,50);
+            }
+            .go {
+                background-color: lightgray;
+                border: 3px solid rgb(0,150,50);
+            }
+            .go:hover {
+                background-color: rgb(0,150,50);
+            }
+            .auto {
+                background-color: lightgray;
+                border: 3px solid rgb(50,150,200);
+            }
+            .auto:hover {
+                background-color: rgb(50,150,200);
+            }
+        </style>
+        <script>
+            var mark = new Audio("mark.mp3")
+            var set = new Audio("set.mp3");
+            var go = new Audio("start1.wav")
+            var auto = new Audio("auto.mp3")
+            var longDis = false;
+
+            function toggleLD()
+            {
+                if (longDis) longDis = false;
+                else longDis = true;
+            }
+            function playMark()
+            {
+                mark.play();
+            }
+            function playSet()
+            {
+                set.play();
+            }
+            function playGo()
+            {
+                go.play();
+            }
+            async function autoStart()
+            {
+                auto.play();
+                setTimeout(playMark, 5000)
+                if (longDis == false)
+                {
+                    setTimeout(playSet, 30000);
+                    setTimeout(playGo, 31500 + (Math.random() * 500));
+                }
+                else setTimeout(playGo, 7500 + (Math.random() * 500));
+
+            }
+
+            async function sleep(seconds) {
+                return new Promise((resolve) => setTimeout(resolve, seconds * 1000))
+            }
+        </script>
+    </head>
+    <body>
+        <div class="top">
+            <p>Made by Rylan Reneau</p>
+        </div>
+        <h1>Electronic Starting System v1.0</h1>
+        <hr style="margin: 0px 150px;">
+        <p class="warning">VOLUME WARNING! BUTTONS ARE VERY VERY LOUD!</p>
+        <div class="buttonarea">
+            <center>
+                <button class="button mark" onclick="playMark();">Mark</button>
+                <button class="button set" onclick="playSet();">Set</button>
+                <button class="button go" onclick="playGo();">Go</button>
+                <br>
+                <button class="button auto" onclick="autoStart();">Automatic</button>
+                <br>
+
+            </center>
+            <input type="checkbox" id="ld" onclick="toggleLD();">
+            <label for="ld"> Long Distance Mode</label>
+        </div>
+        
+    </body>
+</html>
